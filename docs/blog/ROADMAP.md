@@ -31,7 +31,7 @@ Background post, outside the eight:
 
 | Post | Covers | Status | Needs |
 |---|---|---|---|
-| Camera Model and Calibration (`_drafts/camera-model-and-calibration.md`, website PR 8) | intrinsics, distortion, extrinsics, rectification, projecting a point with the KITTI `2011_10_03` calibration (the source of sequence 00). Posts 1, 3, 4 and 5 can link to it instead of repeating this | review | math rendering, pinhole figure |
+| Camera Model and Calibration (`_drafts/camera-model-and-calibration.md`, website PR 8) | intrinsics, distortion, extrinsics, rectification, projecting a point with the KITTI `2011_10_03` calibration (the source of sequence 00). Posts 1, 3, 4 and 5 can link to it instead of repeating this | review | math rendering |
 
 "Blocked" means blocked from publishing; the theory can be drafted earlier.
 Every post with equations also needs math rendering on the site (see Publishing).
