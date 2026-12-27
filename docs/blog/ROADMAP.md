@@ -31,7 +31,7 @@ Background post, outside the eight:
 
 | Post | Covers | Status | Needs |
 |---|---|---|---|
-| Camera Model and Calibration (`_drafts/camera-model-and-calibration.md`, website PR 8) | intrinsics, distortion, extrinsics, rectification, projecting a point with the KITTI `2011_10_03` calibration (the source of sequence 00). Posts 1, 3, 4 and 5 can link to it instead of repeating this | review | |
+| Camera Model and Calibration (`/slam/camera-model-and-calibration/`) | intrinsics, distortion, extrinsics, rectification, projecting a point with the KITTI `2011_10_03` calibration (the source of sequence 00). Posts 1, 3, 4 and 5 can link to it instead of repeating this | published | |
 
 "Blocked" means blocked from publishing; the theory can be drafted earlier.
 Every post with equations also needs math rendering on the site (see Publishing).
@@ -197,3 +197,4 @@ All open.
   `_drafts/` and the `SLAM` category (relayed by the planning session).
 - **2026-12-27:** Drafted the camera model post in the website repository. The user
   chose to keep it as a background post, so the eight posts are unchanged.
+  Published the same day (website PRs 8 and 10).
