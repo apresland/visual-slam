@@ -49,6 +49,10 @@ repository is checked out at `/home/andrew/Code/apresland.github.io`.
   repository (the folder does not exist yet) and move to `_posts/` to publish. The
   roadmap and code stay in this repository.
 - **Category (decided 2026-12-27):** all posts use `SLAM`.
+- **Series page:** `_pages/perception.md` (`/perception/`) lists the eight posts in
+  the order above, marked "(planned)". When a post is published, or its title or
+  order changes, update its entry there. Added in
+  [apresland.github.io#6](https://github.com/apresland/apresland.github.io/pull/6).
 - **Equations:** rendered with MathJax, added in
   [apresland.github.io#9](https://github.com/apresland/apresland.github.io/pull/9).
   Write `$$...$$` for both inline and display equations. In inline maths use
@@ -198,3 +202,5 @@ All open.
 - **2026-12-27:** Drafted the camera model post in the website repository. The user
   chose to keep it as a background post, so the eight posts are unchanged.
   Published the same day (website PRs 8 and 10).
+- **2026-12-27:** Filled in the website's series page from the posts table
+  (website pull request 6, merged).
