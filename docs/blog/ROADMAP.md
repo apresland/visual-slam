@@ -43,8 +43,10 @@ repository is checked out at `/home/andrew/Code/apresland.github.io`.
   repository (the folder does not exist yet) and move to `_posts/` to publish. The
   roadmap and code stay in this repository.
 - **Category (decided 2026-12-27):** all posts use `SLAM`.
-- **Equations:** no MathJax or KaTeX setup was found in the site repository, so
-  equations will not render until one is added. This matters most for posts 4 to 7.
+- **Equations:** rendered with MathJax, added in
+  [apresland.github.io#9](https://github.com/apresland/apresland.github.io/pull/9).
+  Write `$$...$$` for both inline and display equations. In inline maths use
+  `\vert` or `\Vert`, because kramdown reads `|` as a table column.
 - **Code snippets:** Jekyll runs Liquid before Markdown, so C++ containing `{{`
   or `{%` must be wrapped in `{% raw %}` and `{% endraw %}`, even inside code
   blocks.
@@ -175,7 +177,8 @@ All open.
       Dockerfile uses 2.0.0. Open decision: upgrade, or explain the change only.
 - [ ] Repository tagged per post, so that code links stay valid
 - [x] Where posts are written, and the `SLAM` category, confirmed by the user
-- [ ] Math rendering added to the website and checked with a test equation
+- [x] Math rendering added to the website and checked with a test equation
+      (in a local build; not yet seen on the live site)
 - [ ] Post 1 covers the odometry benchmark layout and `calib.txt`, and links to
       the existing KITTI post
 
