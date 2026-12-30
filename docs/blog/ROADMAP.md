@@ -27,6 +27,12 @@ Posts 4 to 6 are the core. Posts 5 to 8 depend on working BA.
 | 7 | Making it correct and fast | autodiff, robust loss, Schur solvers, gauge freedom | blocked | W6 |
 | 8 | Sliding window and results | keyframes, backend thread, trajectory error before and after | blocked | W2, W7 |
 
+Background post, outside the eight:
+
+| Post | Covers | Status | Needs |
+|---|---|---|---|
+| Camera Model and Calibration (`/slam/camera-model-and-calibration/`) | intrinsics, distortion, extrinsics, rectification, projecting a point with the KITTI `2011_10_03` calibration (the source of sequence 00). Posts 1, 3, 4 and 5 can link to it instead of repeating this | published | |
+
 "Blocked" means blocked from publishing; the theory can be drafted earlier.
 Every post with equations also needs math rendering on the site (see Publishing).
 
@@ -193,5 +199,8 @@ All open.
   website repository.
 - **2026-12-27:** The user confirmed drafting in the website repository's
   `_drafts/` and the `SLAM` category (relayed by the planning session).
+- **2026-12-27:** Drafted the camera model post in the website repository. The user
+  chose to keep it as a background post, so the eight posts are unchanged.
+  Published the same day (website PRs 8 and 10).
 - **2026-12-27:** Filled in the website's series page from the posts table
   (website pull request 6, merged).
