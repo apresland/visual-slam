@@ -1,4 +1,4 @@
-FROM osrf/ros:melodic-desktop-full
+FROM osrf/ros:lyrical-desktop
 
 # nvidia-container-runtime
 ENV NVIDIA_VISIBLE_DEVICES \
@@ -7,11 +7,15 @@ ENV NVIDIA_DRIVER_CAPABILITIES \
     ${NVIDIA_DRIVER_CAPABILITIES:+$NVIDIA_DRIVER_CAPABILITIES,}graphics
 
 # Create dev user with password 'dev'
-RUN useradd -ms /bin/bash dev
+# (the base image's 'ubuntu' user holds UID 1000, which dev needs to match the host user)
+RUN userdel -r ubuntu && useradd -u 1000 -ms /bin/bash dev
 RUN echo 'dev:dev' | chpasswd
 
 # ros packages
-RUN catkin_create_pkg cv_bridge image_transport image_transport_plugins
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y \
+  ros-lyrical-cv-bridge \
+  ros-lyrical-image-transport \
+  ros-lyrical-image-transport-plugins
 
 # X11 forwarding
 ENV DISPLAY :0
@@ -19,4 +23,4 @@ RUN export LIBGL_ALWAYS_INDIRECT=1
 
 WORKDIR /home/dev/
 
-RUN echo "source /opt/ros/melodic/setup.sh" >> /home/dev/.bashrc
+RUN echo "source /opt/ros/lyrical/setup.bash" >> /home/dev/.bashrc
