@@ -1,5 +1,5 @@
-#ifndef VISUAL_SLAM_TRACKER_H
-#define VISUAL_SLAM_TRACKER_H
+#ifndef STEREO_TRACKER_H
+#define STEREO_TRACKER_H
 
 #include <memory>
 #include "context.h"
@@ -11,4 +11,4 @@ Tracker() {}
 void track(Context &context);
 };
 
-#endif //VISUAL_SLAM_TRACKER_H
+#endif //STEREO_TRACKER_H

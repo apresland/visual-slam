@@ -2,8 +2,8 @@
 // Created by andy on 8/8/21.
 //
 
-#ifndef VISUAL_SLAM_SEQUENCE_H
-#define VISUAL_SLAM_SEQUENCE_H
+#ifndef STEREO_SEQUENCE_H
+#define STEREO_SEQUENCE_H
 
 #include <memory>
 #include <vector>
@@ -33,4 +33,4 @@ private:
     std::string sequence_path_;
 };
 
-#endif //VISUAL_SLAM_SEQUENCE_H
+#endif //STEREO_SEQUENCE_H

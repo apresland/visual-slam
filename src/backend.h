@@ -1,5 +1,5 @@
-#ifndef VISUAL_SLAM_BACKEND_H
-#define VISUAL_SLAM_BACKEND_H
+#ifndef STEREO_BACKEND_H
+#define STEREO_BACKEND_H
 
 #include <thread>
 #include <mutex>
@@ -38,4 +38,4 @@ private:
     std::atomic<bool> running_;
 };
 
-#endif //VISUAL_SLAM_BACKEND_H
+#endif //STEREO_BACKEND_H

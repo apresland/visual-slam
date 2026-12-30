@@ -1,5 +1,5 @@
-#ifndef VISUAL_SLAM_FRAME_H
-#define VISUAL_SLAM_FRAME_H
+#ifndef STEREO_FRAME_H
+#define STEREO_FRAME_H
 
 #include <memory>
 #include <mutex>
@@ -99,4 +99,4 @@ public:
     }
 };
 
-#endif //VISUAL_SLAM_FRAME_H
+#endif //STEREO_FRAME_H

@@ -6,21 +6,11 @@ networks:
 
 services:
 
-  master:
-    image: ros:melodic-ros-core
-    container_name: master
-    command: stdbuf -o L roscore
-    networks:
-      - ros
-    restart: always
-
   odometry:
     build:
       context: .
       dockerfile: Dockerfile_odometry
     container_name: odometry
-    depends_on:
-        - master
     stdin_open: true
     tty: true
     security_opt:
@@ -29,13 +19,9 @@ services:
     networks:
       - ros
     ports:
-      - "7776:22" # SSH
-      - "7777:7777" # GDB Server
+      - "127.0.0.1:7776:22" # SSH
+      - "127.0.0.1:7777:7777" # GDB Server
     environment:
-      - "ROS_MASTER_URI=http://master:11311"
-      - "ROS_HOSTNAME=odometry"
-      - "ROS_ROOT=/opt/ros/melodic/share/ros"
-      - "ROS_PACKAGE_PATH=/opt/ros/melodic/share"
       - "DISPLAY"
       - "QT_X11_NO_MITSHM=1"
     volumes:
@@ -44,22 +30,18 @@ services:
       - /dev/dri:/dev/dri #X11 stuff
       - /dev/snd:/dev/snd #X11 stuff
       - /data:/data #
-      - /home/andy:/home/andy:rw
+      - ${HOME}:${HOME}:rw
     restart: always
 
-  vizualizer:
+  visualizer:
     build:
       context: .
       dockerfile: Dockerfile_visualizer
     container_name: visualizer
-    depends_on:
-      - master
     networks:
       - ros
     runtime: nvidia
     environment:
-      - "ROS_MASTER_URI=http://master:11311"
-      - "ROS_HOSTNAME=visualizer"
       - "DISPLAY"
       - "QT_X11_NO_MITSHM=1"
     #share user in order to access your x11
@@ -72,6 +54,6 @@ services:
       - /etc/shadow:/etc/shadow:ro
       - /etc/sudoers:/etc/sudoers:ro
       - /etc/sudoers.d:/etc/sudoers.d:ro
-      - /home/andy:/home/andy:rw
+      - ${HOME}:${HOME}:rw
     restart: always
-    command: rviz
+    command: rviz2

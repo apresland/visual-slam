@@ -1,20 +1,14 @@
-set(CMAKE_CXX_STANDARD 14)
-set(CMAKE_CXX_FLAGS "-std=c++14")
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_BUILD_TYPE "Debug")
 
-# catkin interop
-set(CATKIN_DEVEL_PREFIX "${CMAKE_BINARY_DIR}/devel")
-set(CMAKE_PREFIX_PATH "${CMAKE_BINARY_DIR}/devel;/opt/ros/melodic/;/opt/ros/melodic/lib;/opt/ros/melodic/share;")
-
-
 add_definitions("-DENABLE_SSE")
-set(CMAKE_CXX_FLAGS "-std=c++14 -O2 ${SSE_FLAGS} -msse4")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O2 ${SSE_FLAGS} -msse4")
 list(APPEND CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake)
 
 find_package(fmt REQUIRED)
 
 find_package(Eigen3 REQUIRED)
-include_directories("/usr/local/include/eigen3/")
 
 # OpenCV
 find_package(OpenCV REQUIRED)
@@ -37,14 +31,14 @@ include_directories(${g2o_INCLUDE_DIRS})
 #include_directories( ${CSPARSE_INCLUDE_DIR} )
 
 # ROS
-find_package(catkin REQUIRED
-        COMPONENTS roscpp std_msgs image_transport cv_bridge
-        )
-include_directories(${catkin_INCLUDE_DIRS})
-
-catkin_package(
-        CATKIN_DEPENDS std_msgs image_transport cv_bridge
-)
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(nav_msgs REQUIRED)
+find_package(image_transport REQUIRED)
+find_package(cv_bridge REQUIRED)
 
 add_executable(${PROJECT_NAME}
         system.cpp
@@ -56,20 +50,27 @@ add_executable(${PROJECT_NAME}
         backend.h
         sequence.cpp
         sequence.h
-        vizualization.cpp
-        vizualization.h)
+        visualization.cpp
+        visualization.h)
 
 target_link_libraries(${PROJECT_NAME}
         ${OpenCV_LIBS}
-        ${Sophus_LIBRARIES}
-        ${catkin_LIBRARIES}
-        ceres
-        g2o_core
-        g2o_stuff
-        g2o_types_sba
-        g2o_types_slam3d
+        Eigen3::Eigen
+        Sophus::Sophus
+        Ceres::ceres
+        g2o::core
+        g2o::stuff
+        g2o::types_sba
+        g2o::types_slam3d
+        fmt::fmt
         pthread
-        fmt)
+        rclcpp::rclcpp
+        ${std_msgs_TARGETS}
+        ${sensor_msgs_TARGETS}
+        ${geometry_msgs_TARGETS}
+        ${nav_msgs_TARGETS}
+        image_transport::image_transport
+        cv_bridge::cv_bridge)
 
 include_directories(".")
 
@@ -77,3 +78,6 @@ add_subdirectory(map)
 add_subdirectory(optimize)
 add_subdirectory(sensor)
 add_subdirectory(solve)
+
+install(TARGETS ${PROJECT_NAME}
+        DESTINATION lib/${PROJECT_NAME})

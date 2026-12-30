@@ -1,5 +1,5 @@
-#ifndef VISUAL_SLAM_VIEWER_H
-#define VISUAL_SLAM_VIEWER_H
+#ifndef STEREO_VIEWER_H
+#define STEREO_VIEWER_H
 
 #include <memory>
 #include <fstream>
@@ -7,9 +7,9 @@
 #include "sensor/frame.h"
 #include "context.h"
 
-struct Vizualization {
+struct Visualization {
     static void prepareKeypointsVisual(const Context &context, cv::Mat& output_image);
     static void prepareFeaturesVisual(const Context &context, cv::Mat& output_image);
-    static void prepareOpticalFlowVizual(const Context &context, cv::Mat& output_image);
+    static void prepareOpticalFlowVisual(const Context &context, cv::Mat& output_image);
 };
-#endif //VISUAL_SLAM_VIEWER_H
+#endif //STEREO_VIEWER_H

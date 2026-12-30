@@ -1,5 +1,5 @@
-#ifndef VISUAL_SLAM_TRIANGULATION_H
-#define VISUAL_SLAM_TRIANGULATION_H
+#ifndef STEREO_TRIANGULATION_H
+#define STEREO_TRIANGULATION_H
 #include <opencv2/opencv.hpp>
 #include <memory>
 #include <sensor/camera.h>
@@ -22,4 +22,4 @@ private:
 
 };
 
-#endif //VISUAL_SLAM_TRIANGULATION_H
+#endif //STEREO_TRIANGULATION_H

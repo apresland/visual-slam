@@ -8,6 +8,11 @@
 **/CTestTestfile.cmake
 **/Makefile
 **/*.cbp
-**/*.idea/
+.idea/
 **/CMakeScripts
 **/compile_commands.json
+
+# colcon
+/build/
+/install/
+/log/

@@ -1,5 +1,5 @@
-#ifndef VISUAL_SLAM_DETECTOR_H
-#define VISUAL_SLAM_DETECTOR_H
+#ifndef STEREO_DETECTOR_H
+#define STEREO_DETECTOR_H
 
 #include <memory>
 #include <opencv2/opencv.hpp>
@@ -20,4 +20,4 @@ private:
     int NUMBER_GRID_CELL_ROWS;
 };
 
-#endif //VISUAL_SLAM_DETECTOR_H
+#endif //STEREO_DETECTOR_H

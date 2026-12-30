@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<package format="3">
+    <name>stereo</name>
+    <version>1.0.2</version>
+    <description>
+        Stereo Visual Odometry
+    </description>
+
+    <maintainer email="andrew.presland@gmail.com">Andrew Presland</maintainer>
+
+    <license>BSD-3-Clause</license>
+
+    <buildtool_depend>ament_cmake</buildtool_depend>
+
+    <depend>rclcpp</depend>
+    <depend>std_msgs</depend>
+    <depend>sensor_msgs</depend>
+    <depend>geometry_msgs</depend>
+    <depend>nav_msgs</depend>
+    <depend>cv_bridge</depend>
+    <depend>image_transport</depend>
+    <depend>eigen</depend>
+    <depend>fmt</depend>
+    <depend>libceres-dev</depend>
+    <depend>libg2o</depend>
+    <depend>libopencv-dev</depend>
+    <depend>sophus</depend>
+
+    <exec_depend>image_transport_plugins</exec_depend>
+
+    <export>
+        <build_type>ament_cmake</build_type>
+    </export>
+
+</package>

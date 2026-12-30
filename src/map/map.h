@@ -1,5 +1,5 @@
-#ifndef VISUAL_SLAM_MAP_H
-#define VISUAL_SLAM_MAP_H
+#ifndef STEREO_MAP_H
+#define STEREO_MAP_H
 #include <mutex>
 #include <memory>
 #include <unordered_map>
@@ -32,4 +32,4 @@ public:
     int num_active_keyframes_ = 10;
 };
 
-#endif //VISUAL_SLAM_MAP_H
+#endif //STEREO_MAP_H

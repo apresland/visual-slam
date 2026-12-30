@@ -8,7 +8,7 @@
 Frontend::Frontend() {
 }
 
-void Frontend::pushback(cv::Mat &image_left, cv::Mat &image_right) {;
+void Frontend::pushback(cv::Mat &image_left, cv::Mat &image_right) {
 
     context_.pushback(image_left, image_right);
 
@@ -40,6 +40,7 @@ int Frontend::initialize() {
     context_.frame_current_->setIsKeyframe(true);
     map_->insertKeyframe(context_.frame_current_);
     status_ = TRACKING;
+    return 0;
 }
 
 int Frontend::process() {
@@ -82,10 +83,12 @@ int Frontend::process() {
     if ( context_.frame_current_->getID() % 10 == 0 ) {
         backend_->updateMap();
     }
+
+    return 0;
 }
 
 int Frontend::restart() {
-
+    return 0;
 }
 
 
