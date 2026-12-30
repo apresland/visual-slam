@@ -8,7 +8,7 @@ void Vizualization::prepareKeypointsVisual(const Context &context, cv::Mat& outp
     }
 
     const cv::Mat &input_image = context.frame_current_->image_left_;
-    output_image = input_image.clone();
+    cv::cvtColor(input_image, output_image, cv::COLOR_GRAY2BGR);
 
     if( ! context.keypoints_.empty()) {
         std::vector<cv::KeyPoint> keypoints = context.keypoints_;
@@ -21,7 +21,7 @@ void Vizualization::prepareKeypointsVisual(const Context &context, cv::Mat& outp
 void Vizualization::prepareFeaturesVisual(const Context &context, cv::Mat& output_image) {
 
     cv::Mat &input_image = context.frame_current_->image_left_;
-    output_image = input_image.clone();
+    cv::cvtColor(input_image, output_image, cv::COLOR_GRAY2BGR);
 
     if ( ! context.frame_current_) {
         return  ;

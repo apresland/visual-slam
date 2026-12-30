@@ -53,4 +53,5 @@ bool Detector::detect(Context &context) {
     }
 
     std::cout << "[INFO] Detector::detected - keypoints: total { " << context.frame_current_->features_left_.size() <<  " : new " << new_feature_count << " }" << std::endl;
+    return true;
 }

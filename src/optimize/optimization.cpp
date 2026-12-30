@@ -14,12 +14,12 @@ void Optimization::optimize(Map::KeyframesType unordered_keyframes,
     cv::cv2eigen(K, intrinsics);
 
     ceres::Problem problem;
-    ceres::LocalParameterization* se3_parameterization = new SE3Parameterization;
+    ceres::Manifold* se3_manifold = new Sophus::Manifold<Sophus::SE3>;
 
     std::map<size_t, Sophus::SE3d> ceres_poses;
     for(const auto& keyframe : keyframes) {
         ceres_poses[keyframe.second->getID()] = keyframe.second->getPose().inverse().inverse();
-        problem.AddParameterBlock(ceres_poses[keyframe.second->getID()].data(), Sophus::SE3d::num_parameters, se3_parameterization);
+        problem.AddParameterBlock(ceres_poses[keyframe.second->getID()].data(), Sophus::SE3d::num_parameters, se3_manifold);
     }
 
     std::map<unsigned long, std::shared_ptr<MapPoint>> landmarks;

@@ -4,9 +4,10 @@
 #include <Eigen/Core>
 #include <Eigen/Geometry>
 #include <sophus/se3.hpp>
-#include <cv_bridge/cv_bridge.h>
-#include <geometry_msgs/PoseStamped.h>
-#include <sensor_msgs/image_encodings.h>
+#include <cv_bridge/cv_bridge.hpp>
+#include <sensor_msgs/image_encodings.hpp>
+#include <sensor_msgs/msg/camera_info.hpp>
+#include <std_msgs/msg/header.hpp>
 #include "system.h"
 #include "vizualization.h"
 #include "frontend.h"
@@ -15,17 +16,19 @@
 #include "solve/triangulator.h"
 #include "solve/estimation.h"
 
-System::System(ros::NodeHandle& node_handle)
-    : node_handle_(node_handle)
-    , image_trans_(node_handle_)
+System::System(rclcpp::Node::SharedPtr node)
+    : node_(node)
+    , image_trans_(*node_)
     , path_root_("/data/kitti/odometry/dataset/sequences/00/")
     , calibration_file_(path_root_ + "/calib.txt") {
 
     image_pub_00_ = image_trans_.advertiseCamera("grayscale/left/image", 1);
     image_pub_01_ = image_trans_.advertiseCamera("grayscale/right/image", 1);
-    pose_pub_ = node_handle_.advertise<geometry_msgs::PoseStamped>("pose", 1);
-    path_publisher_ = node_handle_.advertise<nav_msgs::Path>("path", 1);
-    path_publisher_truth_ = node_handle_.advertise<nav_msgs::Path>("path_truth", 1);
+    executor_.add_node(node_);
+
+    pose_pub_ = node_->create_publisher<geometry_msgs::msg::PoseStamped>("pose", 1);
+    path_publisher_ = node_->create_publisher<nav_msgs::msg::Path>("path", 1);
+    path_publisher_truth_ = node_->create_publisher<nav_msgs::msg::Path>("path_truth", 1);
 
     image_pub_keypoints_ = image_trans_.advertise("keypoints", 1);
     image_pub_features_ = image_trans_.advertise("features", 1);
@@ -47,13 +50,14 @@ bool System::Init() {
     }
     fin.close();
     initialized_ = true;
+    return true;
 }
 
 void System::Run() {
 
     std::shared_ptr<Matcher> matcher = std::make_shared<Matcher>();
     std::shared_ptr<Tracker> tracker = std::make_shared<Tracker>();
-    std::shared_ptr<Estimation> estimation = std::shared_ptr<Estimation>();
+    std::shared_ptr<Estimation> estimation = std::make_shared<Estimation>();
     std::shared_ptr<Map> map = std::make_shared<Map>();
 
     std::shared_ptr<Triangulator> triangulator = std::make_shared<Triangulator>(cameras_[0], cameras_[1]);
@@ -78,6 +82,8 @@ void System::Run() {
     std::shared_ptr<Sequence::StereoPair> prev_element = nullptr;
     for (std::shared_ptr<Sequence::StereoPair> element : sequence_->elements_)
     {
+        if (!rclcpp::ok()) { break; }
+
         if(prev_element) {
             const auto delay_seconds = element->timestamp_ - prev_element->timestamp_;
             if (0.0 < delay_seconds) {
@@ -88,15 +94,15 @@ void System::Run() {
 
         cv::Mat image_00
             = cv::imread(element->image_00_, cv::IMREAD_GRAYSCALE);
-        sensor_msgs::ImagePtr image_msg_00
-            = cv_bridge::CvImage(std_msgs::Header(), "mono8", image_00).toImageMsg();
+        sensor_msgs::msg::Image::SharedPtr image_msg_00
+            = cv_bridge::CvImage(std_msgs::msg::Header(), "mono8", image_00).toImageMsg();
         image_msg_00->header.frame_id
             = "base_link";
 
         cv::Mat image_01
                 = cv::imread(element->image_01_, cv::IMREAD_GRAYSCALE);
-        sensor_msgs::ImagePtr image_msg_01
-                = cv_bridge::CvImage(std_msgs::Header(), "mono8", image_01).toImageMsg();
+        sensor_msgs::msg::Image::SharedPtr image_msg_01
+                = cv_bridge::CvImage(std_msgs::msg::Header(), "mono8", image_01).toImageMsg();
         image_msg_01->header.frame_id
                 = "base_link";
 
@@ -109,26 +115,26 @@ void System::Run() {
 
         vizualizeContext(frontend->getContext());
 
-        ros::spinOnce();
+        executor_.spin_some();
     }
 
     backend->terminate();
 }
 
-void System::publishLeftImage(const sensor_msgs::ImagePtr &image) {
+void System::publishLeftImage(const sensor_msgs::msg::Image::ConstSharedPtr &image) {
 
-    sensor_msgs::CameraInfoPtr
-        camera_info_msg(new sensor_msgs::CameraInfo());
+    sensor_msgs::msg::CameraInfo::SharedPtr
+        camera_info_msg = std::make_shared<sensor_msgs::msg::CameraInfo>();
     camera_info_msg->header.frame_id
         = image->header.frame_id;
 
     image_pub_00_.publish(image, camera_info_msg);
 }
 
-void System::publishRightImage(const sensor_msgs::ImagePtr &image) {
+void System::publishRightImage(const sensor_msgs::msg::Image::ConstSharedPtr &image) {
 
-    sensor_msgs::CameraInfoPtr
-            camera_info_msg(new sensor_msgs::CameraInfo());
+    sensor_msgs::msg::CameraInfo::SharedPtr
+            camera_info_msg = std::make_shared<sensor_msgs::msg::CameraInfo>();
     camera_info_msg->header.frame_id
             = image->header.frame_id;
 
@@ -137,7 +143,7 @@ void System::publishRightImage(const sensor_msgs::ImagePtr &image) {
 
 void System::publishPose(Sophus::SE3d pose) {
 
-    geometry_msgs::PoseStamped pose_msg;
+    geometry_msgs::msg::PoseStamped pose_msg;
     pose_msg.header.frame_id
         = "base_link";
 
@@ -150,12 +156,12 @@ void System::publishPose(Sophus::SE3d pose) {
     pose_msg.pose.orientation.z = 0.0;
     pose_msg.pose.orientation.w = 0.0;
 
-    pose_pub_.publish(pose_msg);
+    pose_pub_->publish(pose_msg);
 
     path_msg_.header.frame_id = pose_msg.header.frame_id;
     path_msg_.poses.emplace_back(pose_msg);
-    path_publisher_.publish(path_msg_);
-    path_publisher_truth_.publish(path_msg_truth_);
+    path_publisher_->publish(path_msg_);
+    path_publisher_truth_->publish(path_msg_truth_);
 }
 
 void System::vizualizeContext(const Context& context){
@@ -214,7 +220,7 @@ void System::loadGroundTruthPoses() {
         input >> pose.at<double>(10);
         input >> pose.at<double>(11);
 
-        geometry_msgs::PoseStamped pose_msg;
+        geometry_msgs::msg::PoseStamped pose_msg;
         pose_msg.header.frame_id
                 = "base_link";
 

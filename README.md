@@ -8,7 +8,7 @@ This project provides a complete __Stereo Visual Odometry (VO)__ frontend provid
 
 * Implemented in __C++(17)__ using __CMake__.
 * __OpenCV__ for FAST feature detection, KLT optical-flow, PnP and RANSAC.
-* __Robot Operating System (ROS)__ as middleware.
+* __Robot Operating System 2 (ROS 2 Lyrical)__ as middleware.
 * __Sophus__ for Lie Algebra and __Eigen__ for Linear Algebra.
 * __Ceres Solver__ for local pose-graph optimization.
 * __Rviz__ to visualize perception and estimated poses.
@@ -28,6 +28,7 @@ This project provides a complete __Stereo Visual Odometry (VO)__ frontend provid
 ├── Dockerfile_visualizer
 ├── odometry.env
 ├── odometry.rviz
+├── package.xml
 ├── src
 │   ├── backend.cpp
 │   ├── backend.h
@@ -43,7 +44,6 @@ This project provides a complete __Stereo Visual Odometry (VO)__ frontend provid
 │   │   ├── CMakeLists.txt
 │   │   ├── optimization.cpp
 │   │   └── optimization.h
-│   ├── package.xml
 │   ├── sensor
 │   │   ├── camera.cpp
 │   │   ├── camera.h
