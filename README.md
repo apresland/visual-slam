@@ -6,7 +6,7 @@ Visual odometry (VO) is the process of estimating the egomotion of an agent (e.g
 ## Project Desription
 This project provides a complete __Stereo Visual Odometry (VO)__ frontend providing pose estimation and demonstrated using the KITTI dataset. The solution publishes estimated poses and perception results to ROS topics that can be visualized using RViz running in a dedicated docker instance. The project dependencies are summarised as follows:
 
-* Implemented in __C++(17)__ using __CMake__.
+* Implemented in __C++(23)__ using __CMake__.
 * __OpenCV__ for FAST feature detection, KLT optical-flow, PnP and RANSAC.
 * __Robot Operating System 2 (ROS 2 Lyrical)__ as middleware.
 * __Sophus__ for Lie Algebra and __Eigen__ for Linear Algebra.
