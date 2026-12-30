@@ -2,8 +2,8 @@
 // Created by andy on 8/9/21.
 //
 
-#ifndef VISUAL_SLAM_SYSTEM_H
-#define VISUAL_SLAM_SYSTEM_H
+#ifndef STEREO_SYSTEM_H
+#define STEREO_SYSTEM_H
 
 #include <memory>
 #include <Eigen/Core>
@@ -30,10 +30,11 @@ private:
     void publishRightImage(const sensor_msgs::msg::Image::ConstSharedPtr &image);
     void publishPose(Sophus::SE3d pose);
 
-    void vizualizeContext(const Context& context);
+    void visualizeContext(const Context& context);
 
     std::string path_root_;
     std::string calibration_file_;
+    std::string poses_file_;
     std::shared_ptr<Sequence> sequence_ = nullptr;
     std::vector<std::shared_ptr<Camera>> cameras_;
     rclcpp::Node::SharedPtr node_;
@@ -71,4 +72,4 @@ int main(int argc, char **argv)
     return 0;
 }
 
-#endif //VISUAL_SLAM_SYSTEM_H
+#endif //STEREO_SYSTEM_H

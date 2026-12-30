@@ -19,8 +19,8 @@ services:
     networks:
       - ros
     ports:
-      - "7776:22" # SSH
-      - "7777:7777" # GDB Server
+      - "127.0.0.1:7776:22" # SSH
+      - "127.0.0.1:7777:7777" # GDB Server
     environment:
       - "DISPLAY"
       - "QT_X11_NO_MITSHM=1"
@@ -33,7 +33,7 @@ services:
       - ${HOME}:${HOME}:rw
     restart: always
 
-  vizualizer:
+  visualizer:
     build:
       context: .
       dockerfile: Dockerfile_visualizer

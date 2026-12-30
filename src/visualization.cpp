@@ -1,7 +1,7 @@
 #include <opencv2/opencv.hpp>
-#include "vizualization.h"
+#include "visualization.h"
 
-void Vizualization::prepareKeypointsVisual(const Context &context, cv::Mat& output_image) {
+void Visualization::prepareKeypointsVisual(const Context &context, cv::Mat& output_image) {
 
     if ( ! context.frame_current_) {
         return  ;
@@ -18,7 +18,7 @@ void Vizualization::prepareKeypointsVisual(const Context &context, cv::Mat& outp
     }
 }
 
-void Vizualization::prepareFeaturesVisual(const Context &context, cv::Mat& output_image) {
+void Visualization::prepareFeaturesVisual(const Context &context, cv::Mat& output_image) {
 
     cv::Mat &input_image = context.frame_current_->image_left_;
     cv::cvtColor(input_image, output_image, cv::COLOR_GRAY2BGR);
@@ -34,7 +34,7 @@ void Vizualization::prepareFeaturesVisual(const Context &context, cv::Mat& outpu
     }
 }
 
-void Vizualization::prepareOpticalFlowVizual(const Context &context, cv::Mat& output_image) {
+void Visualization::prepareOpticalFlowVisual(const Context &context, cv::Mat& output_image) {
 
     const cv::Mat &input_image = context.frame_current_->image_left_;
     cv::cvtColor(input_image, output_image, cv::COLOR_GRAY2BGR);

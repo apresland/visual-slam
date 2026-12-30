@@ -1,4 +1,4 @@
-#include "vizualization.h"
+#include "visualization.h"
 #include "detector.h"
 
 Detector::Detector() {

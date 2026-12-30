@@ -1,5 +1,5 @@
-#ifndef VISUAL_SLAM_CAMERA_H
-#define VISUAL_SLAM_CAMERA_H
+#ifndef STEREO_CAMERA_H
+#define STEREO_CAMERA_H
 
 #include <Eigen/Core>
 #include <opencv2/opencv.hpp>
@@ -39,4 +39,4 @@ public:
     cv::Point3d pixel2camera(const cv::Point2d &p, double depth = 1);
 };
 
-#endif //VISUAL_SLAM_CAMERA_H
+#endif //STEREO_CAMERA_H

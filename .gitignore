@@ -8,7 +8,7 @@
 **/CTestTestfile.cmake
 **/Makefile
 **/*.cbp
-**/*.idea/
+.idea/
 **/CMakeScripts
 **/compile_commands.json
 

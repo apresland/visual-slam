@@ -9,7 +9,7 @@
 #include <sensor_msgs/msg/camera_info.hpp>
 #include <std_msgs/msg/header.hpp>
 #include "system.h"
-#include "vizualization.h"
+#include "visualization.h"
 #include "frontend.h"
 #include "backend.h"
 #include "solve/matcher.h"
@@ -19,8 +19,9 @@
 System::System(rclcpp::Node::SharedPtr node)
     : node_(node)
     , image_trans_(*node_)
-    , path_root_("/data/kitti/odometry/dataset/sequences/00/")
-    , calibration_file_(path_root_ + "/calib.txt") {
+    , path_root_(node->declare_parameter<std::string>("sequence_path", "/data/kitti/odometry/dataset/sequences/00"))
+    , calibration_file_(path_root_ + "/calib.txt")
+    , poses_file_(node->declare_parameter<std::string>("poses_file", "/data/kitti/odometry/dataset/poses/00.txt")) {
 
     image_pub_00_ = image_trans_.advertiseCamera("grayscale/left/image", 1);
     image_pub_01_ = image_trans_.advertiseCamera("grayscale/right/image", 1);
@@ -78,7 +79,7 @@ void System::Run() {
 
     loadGroundTruthPoses();
 
-    cv_bridge::CvImage cv_bridge;;
+    cv_bridge::CvImage cv_bridge;
     std::shared_ptr<Sequence::StereoPair> prev_element = nullptr;
     for (std::shared_ptr<Sequence::StereoPair> element : sequence_->elements_)
     {
@@ -113,7 +114,7 @@ void System::Run() {
         publishRightImage(image_msg_01);
         publishPose(pose);
 
-        vizualizeContext(frontend->getContext());
+        visualizeContext(frontend->getContext());
 
         executor_.spin_some();
     }
@@ -164,9 +165,9 @@ void System::publishPose(Sophus::SE3d pose) {
     path_publisher_truth_->publish(path_msg_truth_);
 }
 
-void System::vizualizeContext(const Context& context){
+void System::visualizeContext(const Context& context){
 
-    cv::Mat kpts_img;Vizualization::prepareKeypointsVisual(context, kpts_img);
+    cv::Mat kpts_img;Visualization::prepareKeypointsVisual(context, kpts_img);
     cv_bridge::CvImagePtr cv_ptr_kpts(new cv_bridge::CvImage);
     cv_ptr_kpts->encoding = "rgb8";
     cv_ptr_kpts->header.frame_id = "base_link";
@@ -174,7 +175,7 @@ void System::vizualizeContext(const Context& context){
     image_pub_keypoints_.publish(cv_ptr_kpts->toImageMsg());
 
     cv::Mat feat_img;
-    Vizualization::prepareFeaturesVisual(context, feat_img);
+    Visualization::prepareFeaturesVisual(context, feat_img);
     cv_bridge::CvImagePtr cv_ptr_feats(new cv_bridge::CvImage);
     cv_ptr_feats->encoding = "rgb8";
     cv_ptr_feats->header.frame_id = "base_link";
@@ -182,7 +183,7 @@ void System::vizualizeContext(const Context& context){
     image_pub_features_.publish(cv_ptr_feats->toImageMsg());
 
     cv::Mat flow_img;
-    Vizualization::prepareOpticalFlowVizual(context, flow_img);
+    Visualization::prepareOpticalFlowVisual(context, flow_img);
     cv_bridge::CvImagePtr cv_ptr_flow(new cv_bridge::CvImage);
     cv_ptr_flow->encoding = "rgb8";
     cv_ptr_flow->header.frame_id = "base_link";
@@ -193,14 +194,12 @@ void System::vizualizeContext(const Context& context){
 
 void System::loadGroundTruthPoses() {
 
-    std::string filepath = "/data/kitti/odometry/dataset/poses/";
-    const std::string filename = filepath + "/00.txt";
     std::vector<cv::Mat> poses;
 
     std::ifstream file;
-    file.open(filename);
+    file.open(poses_file_);
     if (!file) {
-        throw std::runtime_error("Could not load timestamps file: " + filepath);
+        throw std::runtime_error("Could not load ground truth poses file: " + poses_file_);
     }
     poses.clear();
     std::string  line;

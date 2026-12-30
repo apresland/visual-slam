@@ -50,8 +50,8 @@ add_executable(${PROJECT_NAME}
         backend.h
         sequence.cpp
         sequence.h
-        vizualization.cpp
-        vizualization.h)
+        visualization.cpp
+        visualization.h)
 
 target_link_libraries(${PROJECT_NAME}
         ${OpenCV_LIBS}

@@ -1,5 +1,5 @@
-#ifndef VISUAL_SLAM_POSE_ESTIMATION_H
-#define VISUAL_SLAM_POSE_ESTIMATION_H
+#ifndef STEREO_POSE_ESTIMATION_H
+#define STEREO_POSE_ESTIMATION_H
 
 #include <memory>
 #include <opencv2/opencv.hpp>
@@ -13,4 +13,4 @@ public:
     void removeOutliers(Context &context, cv::Mat inliers);
 };
 
-#endif //VISUAL_SLAM_POSE_ESTIMATION_H
+#endif //STEREO_POSE_ESTIMATION_H

@@ -3,7 +3,7 @@
 #include <opencv2/opencv.hpp>
 #include <sensor/frame.h>
 #include "tracker.h"
-#include "vizualization.h"
+#include "visualization.h"
 
 void Tracker::track(Context &context) {
     std::cout << "[INFO] Tracker::track - tracking " << context.frame_previous_->features_left_.size() << " 2D points" << std::endl;

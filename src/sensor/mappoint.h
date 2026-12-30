@@ -1,5 +1,5 @@
-#ifndef VISUAL_SLAM_MAPPOINT_H
-#define VISUAL_SLAM_MAPPOINT_H
+#ifndef STEREO_MAPPOINT_H
+#define STEREO_MAPPOINT_H
 
 #include <memory>
 #include <mutex>
@@ -59,4 +59,4 @@ private:
     int observed_times_ {0};
 };
 
-#endif //VISUAL_SLAM_MAPPOINT_H
+#endif //STEREO_MAPPOINT_H

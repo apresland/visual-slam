@@ -1,5 +1,5 @@
-#ifndef VISUAL_SLAM_FRONTEND_H
-#define VISUAL_SLAM_FRONTEND_H
+#ifndef STEREO_FRONTEND_H
+#define STEREO_FRONTEND_H
 
 #include <memory>
 #include "sophus/se3.hpp"
@@ -13,7 +13,7 @@
 #include <map/map.h>
 #include "context.h"
 #include "backend.h"
-#include "vizualization.h"
+#include "visualization.h"
 
 constexpr unsigned int MIN_FEATURE_COUNT = 500;
 constexpr float IMAGE_SCALE_FACTOR = 1.0;
@@ -31,7 +31,7 @@ public:
     void setBackend(std::shared_ptr<Backend> backend) {
         backend_ = backend;
     }
-    void setViewer(std::shared_ptr<Vizualization> viewer) {
+    void setViewer(std::shared_ptr<Visualization> viewer) {
         viewer_ = viewer;
     }
     void setMatcher(std::shared_ptr<Matcher> matcher) {
@@ -74,7 +74,7 @@ private:
     std::shared_ptr<Estimation> estimation_{};
     std::shared_ptr<Map> map_ {nullptr};
     std::shared_ptr<Backend> backend_ {nullptr};
-    std::shared_ptr<Vizualization> viewer_{nullptr};
+    std::shared_ptr<Visualization> viewer_{nullptr};
     std::shared_ptr<Camera> camera_left_{nullptr};
     std::shared_ptr<Camera> camera_right_{nullptr};
 
@@ -83,4 +83,4 @@ private:
     Status status_{INITIALIZING};
 };
 
-#endif //VISUAL_SLAM_FRONTEND_HS
+#endif //STEREO_FRONTEND_H

@@ -1,5 +1,5 @@
-#ifndef VISUAL_SLAM_FEATURE_H
-#define VISUAL_SLAM_FEATURE_H
+#ifndef STEREO_FEATURE_H
+#define STEREO_FEATURE_H
 
 #include <memory>
 #include <opencv2/opencv.hpp>
@@ -51,4 +51,4 @@ public:
     }
 };
 
-#endif //VISUAL_SLAM_FEATURE_H
+#endif //STEREO_FEATURE_H

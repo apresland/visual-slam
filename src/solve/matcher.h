@@ -1,5 +1,5 @@
-#ifndef VISUAL_SLAM_MATCHER_H
-#define VISUAL_SLAM_MATCHER_H
+#ifndef STEREO_MATCHER_H
+#define STEREO_MATCHER_H
 
 #include <opencv2/opencv.hpp>
 #include "context.h"
@@ -12,4 +12,4 @@ public:
     void match_quadro(Context &context);
 };
 
-#endif //VISUAL_SLAM_MATCHER_H
+#endif //STEREO_MATCHER_H

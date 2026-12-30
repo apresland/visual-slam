@@ -1,5 +1,5 @@
-#ifndef VISUAL_SLAM_BA_CERES_H
-#define VISUAL_SLAM_BA_CERES_H
+#ifndef STEREO_BA_CERES_H
+#define STEREO_BA_CERES_H
 
 #include <sophus/ceres_manifold.hpp>
 #include <sophus/se3.hpp>
@@ -39,4 +39,4 @@ private:
     const Eigen::Matrix3d intrinsics_;
 };
 
-#endif //VISUAL_SLAM_BA_CERES_H
+#endif //STEREO_BA_CERES_H

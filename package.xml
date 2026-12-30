@@ -8,7 +8,7 @@
 
     <maintainer email="andrew.presland@gmail.com">Andrew Presland</maintainer>
 
-    <license>BSD</license>
+    <license>BSD-3-Clause</license>
 
     <buildtool_depend>ament_cmake</buildtool_depend>
 

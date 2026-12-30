@@ -8,7 +8,7 @@
 Frontend::Frontend() {
 }
 
-void Frontend::pushback(cv::Mat &image_left, cv::Mat &image_right) {;
+void Frontend::pushback(cv::Mat &image_left, cv::Mat &image_right) {
 
     context_.pushback(image_left, image_right);
 
