@@ -4,6 +4,16 @@ set(CMAKE_BUILD_TYPE "Debug")
 
 add_definitions("-DENABLE_SSE")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O2 ${SSE_FLAGS} -msse4")
+option(ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Werror=return-type")
+    if(ENABLE_SANITIZERS)
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fsanitize=address,undefined -fno-omit-frame-pointer")
+        set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fsanitize=address,undefined")
+    endif()
+elseif(ENABLE_SANITIZERS)
+    message(FATAL_ERROR "ENABLE_SANITIZERS requires GCC or Clang")
+endif()
 list(APPEND CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake)
 
 find_package(fmt REQUIRED)
@@ -41,6 +51,7 @@ find_package(image_transport REQUIRED)
 find_package(cv_bridge REQUIRED)
 
 add_executable(${PROJECT_NAME}
+        main.cpp
         system.cpp
         system.h
         context.h

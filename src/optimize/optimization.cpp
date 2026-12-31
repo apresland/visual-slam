@@ -1,4 +1,5 @@
 #include <ceres/ceres.h>
+#include <vector>
 #include "sophus/se3.hpp"
 #include <opencv2/core/eigen.hpp>
 #include <optimize/optimization.h>
@@ -31,7 +32,7 @@ void Optimization::optimize(Map::KeyframesType unordered_keyframes,
         }
     }
 
-    Eigen::Vector3d coordinates[landmarks.size()];
+    std::vector<Eigen::Vector3d> coordinates(landmarks.size());
     int i = 0;
     for (auto& landmark : landmarks) {
         const cv::Point3f& p3d = landmark.second->getPoint3D();
